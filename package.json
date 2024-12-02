@@ -1,0 +1,15 @@
+{
+  "name": "zk-circuits-notebook",
+  "version": "0.0.1",
+  "private": true,
+  "description": "circom circuits + notes on zk proofs",
+  "license": "MIT",
+  "author": "systematiksx",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "circom2": "0.2.19",
+    "circomlib": "2.0.5",
+    "snarkjs": "0.7.5"
+  }
+}
