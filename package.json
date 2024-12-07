@@ -6,7 +6,9 @@
   "license": "MIT",
   "author": "systematiksx",
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "compile:age": "mkdir -p build && circom2 circuits/age.circom --r1cs --wasm --sym -o build -l node_modules"
+  },
   "dependencies": {
     "circom2": "0.2.19",
     "circomlib": "2.0.5",
