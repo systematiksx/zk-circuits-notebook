@@ -8,9 +8,8 @@
   "type": "module",
   "scripts": {
     "compile": "node --experimental-strip-types scripts/compile.ts",
+    "setup": "node --experimental-strip-types scripts/setup.ts",
     "typecheck": "tsc",
-    "ptau": "mkdir -p build && snarkjs powersoftau new bn128 12 build/pot12_0000.ptau -v && snarkjs powersoftau contribute build/pot12_0000.ptau build/pot12_0001.ptau --name=first -e=\"not random at all\" && snarkjs powersoftau prepare phase2 build/pot12_0001.ptau build/pot12_final.ptau -v",
-    "setup:age": "snarkjs groth16 setup build/age.r1cs build/pot12_final.ptau build/age_0000.zkey && snarkjs zkey contribute build/age_0000.zkey build/age_final.zkey --name=me -e=\"more test entropy\" && snarkjs zkey export verificationkey build/age_final.zkey build/age_vkey.json",
     "prove:age": "snarkjs wtns calculate build/age_js/age.wasm inputs/age.json build/age.wtns && snarkjs groth16 prove build/age_final.zkey build/age.wtns build/age_proof.json build/age_public.json",
     "verify:age": "snarkjs groth16 verify build/age_vkey.json build/age_public.json build/age_proof.json"
   },
