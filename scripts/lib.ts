@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,4 +15,13 @@ export function run(cmd: string, args: string[]) {
   if (r.status !== 0) {
     throw new Error(`${path.basename(cmd)} ${args.join(" ")} -> exit ${r.status}`);
   }
+}
+
+export const readJson = (file: string) => JSON.parse(fs.readFileSync(file, "utf8"));
+
+// ffjavascript caches the bn128 curve (and its worker pool) on globalThis and never
+// shuts it down, so node just sits there after the proof. snarkjs' own cli calls process.exit()
+export async function releaseCurve() {
+  const curve = (globalThis as any).curve_bn128;
+  if (curve) await curve.terminate();
 }

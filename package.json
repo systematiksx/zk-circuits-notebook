@@ -9,9 +9,9 @@
   "scripts": {
     "compile": "node --experimental-strip-types scripts/compile.ts",
     "setup": "node --experimental-strip-types scripts/setup.ts",
-    "typecheck": "tsc",
-    "prove:age": "snarkjs wtns calculate build/age_js/age.wasm inputs/age.json build/age.wtns && snarkjs groth16 prove build/age_final.zkey build/age.wtns build/age_proof.json build/age_public.json",
-    "verify:age": "snarkjs groth16 verify build/age_vkey.json build/age_public.json build/age_proof.json"
+    "prove": "node --experimental-strip-types scripts/prove.ts",
+    "verify": "node --experimental-strip-types scripts/verify.ts",
+    "typecheck": "tsc"
   },
   "dependencies": {
     "circom2": "0.2.19",
