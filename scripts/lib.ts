@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const BUILD = path.join(ROOT, "build");
 
-export const CIRCUITS = ["age"];
+export const CIRCUITS = ["age", "sudoku4"];
 
 export const bin = (name: string) => path.join(ROOT, "node_modules", ".bin", name);
 
