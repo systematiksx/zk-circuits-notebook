@@ -11,7 +11,8 @@
     "setup": "node --experimental-strip-types scripts/setup.ts",
     "prove": "node --experimental-strip-types scripts/prove.ts",
     "verify": "node --experimental-strip-types scripts/verify.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "test": "vitest run"
   },
   "dependencies": {
     "circom2": "0.2.19",
@@ -21,6 +22,7 @@
   "devDependencies": {
     "@types/node": "^22.10.2",
     "@types/snarkjs": "^0.7.8",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
   }
 }
