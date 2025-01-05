@@ -28,4 +28,11 @@ describe("sudoku4", () => {
     solution[1][1] = 3; // row 1 is now 3 3 1 2
     await expect(prove("sudoku4", { puzzle: sample.puzzle, solution })).rejects.toThrow();
   });
+
+  it("digits outside 1..4 fail", async () => {
+    // no 4 is given in the puzzle, so replace every 4 with a 5.
+    // rows / cols / boxes are still all different
+    const solution = sample.solution.map((row) => row.map((v) => (v === 4 ? 5 : v)));
+    await expect(prove("sudoku4", { puzzle: sample.puzzle, solution })).rejects.toThrow();
+  });
 });
