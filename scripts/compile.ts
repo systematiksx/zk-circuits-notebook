@@ -1,7 +1,7 @@
 import fs from "node:fs";
-import { BUILD, CIRCUITS, bin, run } from "./lib.ts";
+import { BUILD, CIRCUITS, HELPERS, bin, run } from "./lib.ts";
 
-const targets = process.argv.length > 2 ? process.argv.slice(2) : CIRCUITS;
+const targets = process.argv.length > 2 ? process.argv.slice(2) : [...CIRCUITS, ...HELPERS];
 
 fs.mkdirSync(BUILD, { recursive: true });
 
