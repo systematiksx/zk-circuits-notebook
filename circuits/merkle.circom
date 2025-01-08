@@ -12,11 +12,12 @@ template HashLevel() {
 
     isRight * (1 - isRight) === 0;
 
+    // MultiMux1: out[k] = s ? c[k][1] : c[k][0]
     component mux = MultiMux1(2);
-    mux.c[0][0] <== sibling;
-    mux.c[0][1] <== cur;
-    mux.c[1][0] <== cur;
-    mux.c[1][1] <== sibling;
+    mux.c[0][0] <== cur;
+    mux.c[0][1] <== sibling;
+    mux.c[1][0] <== sibling;
+    mux.c[1][1] <== cur;
     mux.s <== isRight;
 
     out <== Poseidon(2)([mux.out[0], mux.out[1]]);
