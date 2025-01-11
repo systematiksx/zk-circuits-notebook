@@ -26,10 +26,17 @@ function groth16(name: string) {
   snarkjs("zkey", "export", "verificationkey", z("final"), `build/${name}_vkey.json`);
 }
 
+// plonk: no per-circuit ceremony, the universal phase 1 is enough
+function plonk(name: string) {
+  snarkjs("plonk", "setup", `build/${name}.r1cs`, ptau("final"), `build/${name}_plonk.zkey`);
+  snarkjs("zkey", "export", "verificationkey", `build/${name}_plonk.zkey`, `build/${name}_plonk_vkey.json`);
+}
+
 fs.mkdirSync(BUILD, { recursive: true });
 phase1();
 const targets = process.argv.length > 2 ? process.argv.slice(2) : CIRCUITS;
 for (const name of targets) {
   console.log(`\n== ${name}`);
   groth16(name);
+  plonk(name);
 }
