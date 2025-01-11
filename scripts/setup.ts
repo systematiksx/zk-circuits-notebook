@@ -4,7 +4,8 @@ import { BUILD, CIRCUITS, ROOT, bin, run } from "./lib.ts";
 
 // toy ceremony. one contributor, entropy hardcoded below -> anyone reading this repo
 // knows the toxic waste and can forge proofs. fine for learning, useless for anything else.
-const POWER = 12;
+// 2^12 was enough for groth16 but plonk merkle is ~12.4k gates
+const POWER = 14;
 
 const snarkjs = (...args: string[]) => run(bin("snarkjs"), args);
 const ptau = (step: string) => `build/pot${POWER}_${step}.ptau`;
