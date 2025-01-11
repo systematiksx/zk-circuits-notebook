@@ -2,11 +2,17 @@ import path from "node:path";
 import * as snarkjs from "snarkjs";
 import { BUILD, readJson, releaseCurve } from "./lib.ts";
 
-const name = process.argv[2] ?? "age";
-const file = (suffix: string) => path.join(BUILD, `${name}_${suffix}.json`);
+// npm run verify -- <circuit> [--plonk]
+const args = process.argv.slice(2);
+const plonk = args.includes("--plonk");
+const name = args.find((a) => !a.startsWith("--")) ?? "age";
+const file = (what: string) => path.join(BUILD, `${name}${plonk ? "_plonk" : ""}_${what}.json`);
 
-const ok = await snarkjs.groth16.verify(readJson(file("vkey")), readJson(file("public")), readJson(file("proof")));
-console.log(`${name}: ${ok ? "valid" : "INVALID"}`);
+const vkey = readJson(file("vkey"));
+const pub = readJson(file("public"));
+const proof = readJson(file("proof"));
+const ok = plonk ? await snarkjs.plonk.verify(vkey, pub, proof) : await snarkjs.groth16.verify(vkey, pub, proof);
+console.log(`${name} (${plonk ? "plonk" : "groth16"}): ${ok ? "valid" : "INVALID"}`);
 
 await releaseCurve();
 process.exitCode = ok ? 0 : 1;
