@@ -56,7 +56,7 @@ witness generation, it's what you wait for when calling `fullProve`.
 Notes:
 
 - age and sudoku4 are tiny, those numbers are mostly fixed overhead (loading the wasm, spinning up the worker
-  threads, reading the zkey). Don't read anything into age being slower than sudoku4 for Grtoh16.
+  threads, reading the zkey). Don't read anything into age being slower than sudoku4 for groth16.
 - merkle is the only one with real work in it: groth16 134ms vs plonk 5.7s, ~40x. The 10x gate blowup and then
   plonk does several FFTs over the 2^14 domain plus MSMs over it, groth16 does a few MSMs over ~1.2k wires.
 - verification is ~10ms for both, constant in the circuit size. Groth16 is one pairing product check (4 pairings,
