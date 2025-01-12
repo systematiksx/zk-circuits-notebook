@@ -27,7 +27,6 @@ for (let d = 0; d < DEPTH; d++) {
   const next: bigint[] = [];
   for (let i = 0; i < prev.length; i += 2) next.push(await poseidon2(prev[i], prev[i + 1]));
   levels.push(next);
-  console.log("level", d + 1, next.map((x) => x.toString().slice(0, 10)));
 }
 const root = levels[DEPTH][0];
 
@@ -43,7 +42,6 @@ for (let d = 0; d < DEPTH; d++) {
   pathIndices.push(idx & 1);
   idx >>= 1;
 }
-console.log("path", pathIndices);
 
 const input = {
   root: root.toString(),
