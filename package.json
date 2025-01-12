@@ -12,6 +12,7 @@
     "merkle-input": "node --experimental-strip-types scripts/merkle-input.ts",
     "prove": "node --experimental-strip-types scripts/prove.ts",
     "verify": "node --experimental-strip-types scripts/verify.ts",
+    "bench": "node --experimental-strip-types scripts/bench.ts",
     "typecheck": "tsc",
     "test": "vitest run"
   },
