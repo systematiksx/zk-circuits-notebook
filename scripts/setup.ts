@@ -2,8 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { BUILD, CIRCUITS, ROOT, bin, run } from "./lib.ts";
 
-// toy ceremony. one contributor, entropy hardcoded below -> anyone reading this repo
-// knows the toxic waste and can forge proofs. fine for learning, useless for anything else.
+// toy ceremony: one contributor (me), nobody verified anything. see notebook/03-trusted-setup.md.
+// the -e strings below are NOT the toxic waste, snarkjs hashes them together with 64 bytes from
+// crypto.getRandomValues, so every run gives different keys. fine for learning, useless for anything else.
 // 2^12 was enough for groth16 but plonk merkle is ~12.4k gates
 const POWER = 14;
 
@@ -24,6 +25,10 @@ function groth16(name: string) {
   const z = (step: string) => `build/${name}_${step}.zkey`;
   snarkjs("groth16", "setup", `build/${name}.r1cs`, ptau("final"), z("0000"));
   snarkjs("zkey", "contribute", z("0000"), z("final"), "--name=me", "-e=more test entropy");
+  // real ceremonies finish with a public random beacon so the last contributor can't bias the result.
+  // with a single contributor it's pointless, keeping it here for reference
+  // snarkjs("zkey", "contribute", z("0000"), z("0001"), "--name=me", "-e=more test entropy");
+  // snarkjs("zkey", "beacon", z("0001"), z("final"), "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f", "10", "-n=final beacon");
   snarkjs("zkey", "export", "verificationkey", z("final"), `build/${name}_vkey.json`);
 }
 
