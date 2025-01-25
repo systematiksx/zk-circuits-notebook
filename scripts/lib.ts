@@ -6,9 +6,9 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const BUILD = path.join(ROOT, "build");
 
-export const CIRCUITS = ["age", "sudoku4", "merkle"];
+export const CIRCUITS = ["age", "sudoku4", "merkle", "preimage"];
 // compiled but no keys, see circuits/hash2.circom
-export const HELPERS = ["hash2"];
+export const HELPERS = ["hash1", "hash2"];
 
 export const bin = (name: string) => path.join(ROOT, "node_modules", ".bin", name);
 
