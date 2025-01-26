@@ -5,3 +5,4 @@ build/
 *.r1cs
 *.wtns
 *.sym
+dist/
