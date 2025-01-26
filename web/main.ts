@@ -9,6 +9,7 @@ $("#app").innerHTML = `
     nothing leaves the page.
   </p>
   <p>
+    <label>sample <select id="sample"></select></label>
     <button id="verify">verify</button>
     <span id="result"></span>
   </p>
@@ -40,5 +41,20 @@ async function verify() {
     result.className = "bad";
   }
 }
+
+// samples are copied from build/ by `npm run samples`
+async function loadSample(id: string) {
+  for (const what of ["vkey", "public", "proof"]) {
+    const res = await fetch(`samples/${id}_${what}.json`);
+    $<HTMLTextAreaElement>(`#${what}`).value = await res.text();
+  }
+  $("#result").textContent = "";
+}
+
+const select = $<HTMLSelectElement>("#sample");
+const ids: string[] = await (await fetch("samples/index.json")).json();
+select.innerHTML = ids.map((id) => `<option>${id}</option>`).join("");
+select.addEventListener("change", () => loadSample(select.value));
+await loadSample(ids[0]);
 
 $("#verify").addEventListener("click", verify);
