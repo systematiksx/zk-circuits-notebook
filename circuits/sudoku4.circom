@@ -1,32 +1,10 @@
 pragma circom 2.1.6;
 
 include "circomlib/circuits/bitify.circom";
+include "lib/alldiff.circom";
 
 // 4x4 sudoku: rows, columns and 2x2 boxes all different.
 // puzzle is public (0 = empty cell), solution is private.
-
-template NonEqual() {
-    signal input a;
-    signal input b;
-    signal inv;
-    // a != b  <=>  a - b has an inverse
-    inv <-- 1 / (a - b);
-    (a - b) * inv === 1;
-}
-
-template AllDifferent(n) {
-    signal input in[n];
-    component ne[n * (n - 1) / 2];
-    var k = 0;
-    for (var i = 0; i < n; i++) {
-        for (var j = i + 1; j < n; j++) {
-            ne[k] = NonEqual();
-            ne[k].a <== in[i];
-            ne[k].b <== in[j];
-            k++;
-        }
-    }
-}
 
 template Sudoku4() {
     signal input puzzle[4][4];
