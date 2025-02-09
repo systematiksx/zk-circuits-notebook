@@ -16,6 +16,13 @@ describe("sudoku4", () => {
     expect(await verify("sudoku4", publicSignals, proof)).toBe(true);
   });
 
+  it("proof doesn't transfer to another puzzle", async () => {
+    const { proof, publicSignals } = await prove("sudoku4", sample);
+    const other = [...publicSignals];
+    other[1] = "2"; // add a clue that matches the solution, still a different statement
+    expect(await verify("sudoku4", other, proof)).toBe(false);
+  });
+
   it("solution that ignores a clue fails", async () => {
     const solution = copy(sample.solution);
     // swap two columns: still a valid sudoku, but doesn't match the puzzle anymore

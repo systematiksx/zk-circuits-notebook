@@ -16,6 +16,11 @@ describe("age", () => {
     expect(await verify("age", publicSignals, proof)).toBe(true);
   });
 
+  it("can't reuse a proof for a higher threshold", async () => {
+    const { proof } = await prove("age", { birthYear: 2005, currentYear: 2025, minAge: 18 });
+    expect(await verify("age", ["2025", "21"], proof)).toBe(false);
+  });
+
   it("17 can't prove anything", async () => {
     await expect(prove("age", { birthYear: 2008, currentYear: 2025, minAge: 18 })).rejects.toThrow(/Assert Failed/);
   });
