@@ -4,7 +4,7 @@ import { BUILD, CIRCUITS, ROOT, readJson, releaseCurve } from "./lib.ts";
 
 // groth16 vs plonk on the same circuits/inputs. needs compile + setup first.
 // prove time = witness + proof (what you actually wait for), median of RUNS after one warmup
-const RUNS = 5;
+const RUNS = 20;
 
 // proof as raw affine points + scalars, uncompressed (what a verifier contract takes):
 // G1 = 64 bytes, G2 = 128 bytes, Fr = 32 bytes. snarkjs keeps points projective in json,
