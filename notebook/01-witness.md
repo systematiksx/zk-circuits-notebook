@@ -31,9 +31,9 @@ never leaves the prover.
 Compute the witness and dump it:
 
 ```sh
-npm run compile:age
-snarkjs wtns calculate build/age_js/age.wasm inputs/age.json build/age.wtns
-snarkjs wtns export json build/age.wtns build/age_wtns.json
+npm run compile -- age
+npx snarkjs wtns calculate build/age_js/age.wasm inputs/age.json build/age.wtns
+npx snarkjs wtns export json build/age.wtns build/age_wtns.json
 ```
 
 ```
