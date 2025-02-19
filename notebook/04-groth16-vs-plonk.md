@@ -20,15 +20,18 @@ The prover cost depends on a different number for each:
 - PLONK: number of gates. snarkjs converts the R1CS to vanilla PLONK gates (`qL*a + qR*b + qO*c + qM*a*b + qC = 0`),
   every gate has 2 inputs, so a linear combination of k signals costs ~k-1 extra addition gates.
 
-| circuit | r1cs constraints | plonk gates | plonk domain |
-|---------|------------------|-------------|--------------|
-| age     | 8                | 28          | 2^5          |
-| sudoku4 | 120              | 256         | 2^8          |
-| merkle  | 1212             | 12369       | 2^14         |
+| circuit  | r1cs constraints | plonk gates | plonk domain |
+|----------|------------------|-------------|--------------|
+| age      | 8                | 28          | 2^5          |
+| sudoku4  | 120              | 256         | 2^8          |
+| sudoku9  | 1701             | 3807        | 2^12         |
+| merkle   | 1212             | 12369       | 2^14         |
+| preimage | 213              | 2071        | 2^12         |
 
 Poseidon is the worst case for this: its MDS mixing layer is a dense linear map, free in R1CS, a pile of addition
-gates in vanilla PLONK. 10x blowup on the merkle circuit. (This is exactly why the plonkish systems people
-actually use have custom gates.)
+gates in vanilla PLONK. ~10x blowup on merkle and preimage (both basically just poseidon). sudoku9 has *more*
+r1cs constraints than merkle but 3x fewer gates, its constraints are mostly `(a - b) * inv = 1`, short linear
+combinations. (This is exactly why the plonkish systems people actually use have custom gates.)
 
 ## proof size
 
@@ -42,23 +45,31 @@ The snarkjs JSON is ~3x bigger than that (decimal strings, projective coordinate
 ## numbers
 
 Measured in the dev container (docker, node 22, laptop), median of 5 runs after one warmup. "prove" includes
-witness generation, it's what you wait for when calling `fullProve`.
+witness generation, it's what you wait for when calling `fullProve`. Rerun after adding sudoku9 and preimage, the
+old rows moved by a few ms, noise.
 
 | circuit | r1cs constraints | protocol | proof bytes | proof json bytes | prove ms | verify ms |
 |---|---|---|---|---|---|---|
-| age | 8 | groth16 | 256 | 721 | 59 | 13.3 |
-| age | 8 | plonk (2^5) | 768 | 2099 | 74 | 8.2 |
-| sudoku4 | 120 | groth16 | 256 | 719 | 42 | 8.3 |
-| sudoku4 | 120 | plonk (2^8) | 768 | 2098 | 178 | 8.6 |
-| merkle | 1212 | groth16 | 256 | 722 | 134 | 13.9 |
-| merkle | 1212 | plonk (2^14) | 768 | 2098 | 5657 | 7.5 |
+| age | 8 | groth16 | 256 | 724 | 64 | 13.7 |
+| age | 8 | plonk (2^5) | 768 | 2098 | 74 | 8.1 |
+| sudoku4 | 120 | groth16 | 256 | 725 | 41 | 8.5 |
+| sudoku4 | 120 | plonk (2^8) | 768 | 2101 | 189 | 8.3 |
+| sudoku9 | 1701 | groth16 | 256 | 724 | 117 | 9.9 |
+| sudoku9 | 1701 | plonk (2^12) | 768 | 2102 | 2087 | 8.7 |
+| merkle | 1212 | groth16 | 256 | 724 | 104 | 11.6 |
+| merkle | 1212 | plonk (2^14) | 768 | 2100 | 5595 | 7.7 |
+| preimage | 213 | groth16 | 256 | 723 | 63 | 13.7 |
+| preimage | 213 | plonk (2^12) | 768 | 2100 | 1472 | 7.3 |
 
 Notes:
 
 - age and sudoku4 are tiny, those numbers are mostly fixed overhead (loading the wasm, spinning up the worker
   threads, reading the zkey). Don't read anything into age being slower than sudoku4 for groth16.
-- merkle is the only one with real work in it: groth16 134ms vs plonk 5.7s, ~40x. The 10x gate blowup and then
-  plonk does several FFTs over the 2^14 domain plus MSMs over it, groth16 does a few MSMs over ~1.2k wires.
+- merkle: groth16 ~100ms vs plonk 5.6s, ~50x. The 10x gate blowup and then plonk does several FFTs over the 2^14
+  domain plus MSMs over it, groth16 does a few MSMs over ~1.2k wires.
+- sudoku9 vs merkle is the fun one: groth16 is about the same (more constraints, a bit slower), plonk is 2.7x
+  faster because the domain is 2^12 instead of 2^14. Plonk cost tracks the domain size, which jumps in powers of 2.
+- preimage is one poseidon: 63ms vs 1.5s.
 - verification is ~10ms for both, constant in the circuit size. Groth16 is one pairing product check (4 pairings,
   one of them `e(alpha, beta)` is in the vkey precomputed), PLONK has 2 pairings but more scalar muls before.
   At this level the JS overhead dominates anyway.
