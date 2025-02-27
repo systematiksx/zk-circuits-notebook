@@ -70,9 +70,10 @@ Notes:
 - sudoku9 vs merkle is the fun one: groth16 is about the same (more constraints, a bit slower), plonk is 2.7x
   faster because the domain is 2^12 instead of 2^14. Plonk cost tracks the domain size, which jumps in powers of 2.
 - preimage is one poseidon: 63ms vs 1.5s.
-- verification is ~10ms for both, constant in the circuit size. Groth16 is one pairing product check (4 pairings,
-  one of them `e(alpha, beta)` is in the vkey precomputed), PLONK has 2 pairings but more scalar muls before.
-  At this level the JS overhead dominates anyway.
+- verification is ~10ms for both, constant in the circuit size (well, groth16 does one scalar mul per public
+  input). Groth16 is one pairing product check with 4 pairings. `e(alpha, beta)` could be precomputed, the vkey
+  even carries it as `vk_alphabeta_12`, but snarkjs' verify just does all 4. PLONK has 2 pairings but more scalar
+  muls before. At this level the JS overhead dominates anyway.
 - on chain Groth16 wins on both gas and calldata, which is why everyone still uses it despite the ceremony.
 
 TODO: fflonk (snarkjs has it, supposed to be cheaper to verify on chain)
