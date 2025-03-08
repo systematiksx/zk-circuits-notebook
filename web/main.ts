@@ -1,4 +1,5 @@
 import * as snarkjs from "snarkjs";
+import "./style.css";
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const text = (id: string) => $<HTMLTextAreaElement>(`#${id}`).value;
