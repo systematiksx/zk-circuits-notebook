@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const BUILD = path.join(ROOT, "build");
 
+// toy ceremony size, 2^12 was enough for groth16 but plonk merkle is ~12.4k gates
+export const PTAU_POWER = 14;
+
 export const CIRCUITS = ["age", "sudoku4", "sudoku9", "merkle", "preimage"];
 // compiled but no keys, see circuits/hash2.circom
 export const HELPERS = ["hash1", "hash2"];

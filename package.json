@@ -9,6 +9,7 @@
   "scripts": {
     "compile": "node --experimental-strip-types scripts/compile.ts",
     "setup": "node --experimental-strip-types scripts/setup.ts",
+    "check-setup": "node --experimental-strip-types scripts/check-setup.ts",
     "merkle-input": "node --experimental-strip-types scripts/merkle-tree.ts",
     "prove": "node --experimental-strip-types scripts/prove.ts",
     "verify": "node --experimental-strip-types scripts/verify.ts",

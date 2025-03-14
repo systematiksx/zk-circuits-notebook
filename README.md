@@ -26,6 +26,7 @@ toolchain needed.
 npm ci
 npm run compile        # all circuits -> build/
 npm run setup          # toy ptau ceremony (2^14, takes a few min) + groth16 and plonk keys
+npm run check-setup    # snarkjs verifies the ceremony + the groth16 zkeys
 npm test
 
 npm run prove -- merkle             # groth16, input from inputs/merkle.json
@@ -44,4 +45,4 @@ proofs in web/public/samples are from one setup run on my machine, they won't ma
 - noir: the installer is a curl | bash script, didn't want that on this machine. maybe noir_wasm later
 - tests for sudoku9 and preimage
 - notebook: merkle chapter, plonk arithmetization
-- verify the ceremony (powersoftau verify / zkey verify)
+- fflonk next to groth16 / plonk in the bench

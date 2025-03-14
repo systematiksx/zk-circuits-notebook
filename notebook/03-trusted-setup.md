@@ -57,7 +57,8 @@ Size started at 2^12, had to go to 2^14 because of PLONK, see 04.
 ## why it's a toy
 
 - one contributor. If my container was compromised during that run, so is the setup. 1-of-1 trust.
-- nobody verified anything (`snarkjs powersoftau verify` exists, I didn't wire it in)
+- nobody but me verified anything. `npm run check-setup` runs `powersoftau verify` + `zkey verify`, but me
+  checking my own contributions proves nothing to anyone else
 - no beacon at the end (left a commented-out `zkey beacon` in setup.ts)
 
 One thing I got wrong at first: I assumed the `-e="not random at all"` strings in setup.ts make the toxic waste
@@ -67,5 +68,3 @@ keys, and proofs from one run don't verify against a vkey from another run.
 
 For anything real: use a public phase 1 (`.ptau` files from a big ceremony) and run a real phase 2 with several
 people. Here I want everything generated locally so there's nothing downloaded to trust.
-
-TODO: wire in `powersoftau verify` + `zkey verify` as a check step

@@ -1,22 +1,20 @@
 import fs from "node:fs";
 import path from "node:path";
-import { BUILD, CIRCUITS, ROOT, bin, run } from "./lib.ts";
+import { BUILD, CIRCUITS, PTAU_POWER, ROOT, bin, run } from "./lib.ts";
 
 // toy ceremony: one contributor (me), nobody verified anything. see notebook/03-trusted-setup.md.
 // the -e strings below are NOT the toxic waste, snarkjs hashes them together with 64 bytes from
 // crypto.getRandomValues, so every run gives different keys. fine for learning, useless for anything else.
-// 2^12 was enough for groth16 but plonk merkle is ~12.4k gates
-const POWER = 14;
 
 const snarkjs = (...args: string[]) => run(bin("snarkjs"), args);
-const ptau = (step: string) => `build/pot${POWER}_${step}.ptau`;
+const ptau = (step: string) => `build/pot${PTAU_POWER}_${step}.ptau`;
 
 function phase1() {
   if (fs.existsSync(path.join(ROOT, ptau("final")))) {
     console.log(`${ptau("final")} already there, skipping phase 1`);
     return;
   }
-  snarkjs("powersoftau", "new", "bn128", String(POWER), ptau("0000"));
+  snarkjs("powersoftau", "new", "bn128", String(PTAU_POWER), ptau("0000"));
   snarkjs("powersoftau", "contribute", ptau("0000"), ptau("0001"), "--name=first", "-e=not random at all");
   snarkjs("powersoftau", "prepare", "phase2", ptau("0001"), ptau("final"));
 }
